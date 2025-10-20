@@ -37,7 +37,7 @@
                     <tbody>
                       <tr ng-repeat="item in pods_data.items">
                         <td>{{ item.metadata.name }}</td>
-                        <td>{{ item.status.phase }}</td>
+                        <td>{{ item.metadata.deletionTimestamp ? "Terminating" : item.status.phase }}</td>
                         <td>{{ item.status.containerStatuses.length }}</td>
                         <td>{{ item.spec.serviceAccountName }}</td>
                         <td>{{ item.status.podIP }}</td>
